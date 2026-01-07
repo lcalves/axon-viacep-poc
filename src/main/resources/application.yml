@@ -1,0 +1,28 @@
+server:
+  port: 8099
+
+spring:
+  application:
+    name: axon-viacep-poc
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/poc
+
+axon:
+  axonserver:
+    enabled: false
+#  serializer:
+#    general: jackson
+#    events: jackson
+#    messages: jackson
+
+poc:
+  workers:
+    lockSeconds: 30
+    pollDelayMs: 10000
+  cep:
+    baseUrl: https://viacep.com.br
+    timeoutMs: 60000
+    maxAttempts: 3
+  enrich:
+    maxAttempts: 3
